@@ -1,0 +1,12 @@
+--- mtools-4.0.50/charsetConv.c	2025-06-15 11:40:13.000000000 +0300
++++ mtools-fixed/charsetConv.c	2026-12-08 04:44:47.721752781 +0200
+@@ -393,7 +393,8 @@
+ 	size_t r;
+ 	initialize_to_native();
+ 	len = wcsnlen(wchar,len);
+-	r=safe_iconv(to_native, wchar, native, len, out_len, &mangled);
++	/* safe_iconv may fill out_len bytes; keep one byte for the terminator */
++	r=safe_iconv(to_native, wchar, native, len, out_len ? out_len - 1 : 0, &mangled);
+ 	native[r]='\0';
+ 	return r;
+ #else
